@@ -13,6 +13,9 @@ COPY . .
 # Install dependencies WITHOUT running scripts (this is important!)
 RUN composer install --no-dev --no-interaction --optimize-autoloader --no-scripts
 
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod -R 775 storage bootstrap/cache
+
 # -----------------------------------------------------------------------------
 
 # Stage 2: The "final" stage - creates the lean production image
